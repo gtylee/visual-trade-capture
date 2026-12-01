@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d11">
+  <script>
+    window.__VTC_PENDING_CIPHER = window.location.hash.slice(1);
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  </script>
+  <title>Draft trade ticket · Visual Trade Capture</title>
+  <link rel="stylesheet" href="/static/styles.css?v=dark-terminal">
+</head>
+<body class="ticket-body">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Back to Visual Trade Capture"><span class="brand-mark">V</span><span>Visual Trade Capture</span></a>
+    <span class="demo-pill"><i></i> Destination demo</span>
+  </header>
+  <main class="ticket-main">
+    <div class="ticket-breadcrumb"><a href="/">← Back to capture</a><span>TRADE BOOKING SIMULATOR</span></div>
+    <section class="ticket-intro"><div><p class="eyebrow">DRAFT FOR HUMAN REVIEW</p><h1>Trade ticket</h1><p class="lede">Check each field against its source evidence before accepting this demonstration ticket.</p></div><div id="ticketSecure" class="secure-chip">▣ Encrypted handoff</div></section>
+    <div id="ticketLoading" class="panel loading-panel"><span class="spinner"></span><span>Decrypting and validating the handoff…</span></div>
+    <div id="ticketError" class="notice notice-error" hidden></div>
+    <div id="ticketContent" hidden>
+      <div id="ticketTrades"></div>
+      <div class="ticket-actions panel"><div><strong>Demonstration application only</strong><p>Accepting records this choice in the page. It does not submit or execute a trade.</p></div><button id="confirmTicket" class="button button-primary">Accept demo ticket</button></div>
+      <div id="confirmMessage" class="notice notice-success" hidden>Accepted by the demonstration application only. No external trading system was contacted.</div>
+    </div>
+  </main>
+  <script src="/static/ticket.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d11">
+  <title>Visual Trade Capture</title>
+  <link rel="stylesheet" href="/static/styles.css?v=dark-terminal">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Visual Trade Capture home"><span class="brand-mark">V</span><span>Visual Trade Capture</span></a>
+    <span class="demo-pill"><i></i> Synthetic demo</span>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">SCREEN TO STRUCTURED TICKET</p>
+        <h1>Capture the conversation.<br><em>Review every field.</em></h1>
+        <p class="lede">A local proof of concept for turning fictional trade chats into a draft ticket. Nothing is sent to a trading system.</p>
+      </div>
+      <div class="flow" aria-label="Capture, extract, review">
+        <span class="flow-step active"><b>01</b> Capture</span><span class="flow-line"></span>
+        <span class="flow-step"><b>02</b> Extract</span><span class="flow-line"></span>
+        <span class="flow-step"><b>03</b> Review</span>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="panel source-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">SOURCE SIMULATOR</p><h2>Trade conversation</h2></div>
+          <span class="badge neutral">Fictional data</span>
+        </div>
+        <label class="field-label" for="scenarioSelect">Choose a scenario</label>
+        <select id="scenarioSelect" class="select"></select>
+        <div class="scenario-meta"><span id="scenarioCategory"></span><span id="scenarioCount"></span></div>
+        <div class="chat-window">
+          <div class="chat-top"><div class="avatar-stack"><span class="avatar avatar-you">Y</span><span class="avatar avatar-them">J</span></div><div><strong id="chatTitle">Juniper Capital</strong><small>Private conversation · synthetic</small></div><span class="chat-lock">●</span></div>
+          <div class="chat-date">TUESDAY, 1 DECEMBER 2026 · DEMO ENVIRONMENT</div>
+          <div id="messages" class="messages"></div>
+          <div class="chat-compose"><span>Simulated conversation</span><span>•••</span></div>
+        </div>
+        <div class="capture-head"><div><p class="eyebrow">CAPTURE SOURCE</p><h3>Choose an image source</h3></div><span id="captureStatus" class="capture-status">No image captured</span></div>
+        <div class="capture-actions">
+          <button id="captureChat" class="button button-secondary">Capture chat</button>
+          <button id="captureScreen" class="button button-secondary">Select screen region</button>
+          <label class="button button-secondary upload-button" for="imageUpload">Upload image</label>
+          <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div id="previewWrap" class="preview-wrap" hidden><img id="capturePreview" alt="Captured source preview"><button id="clearCapture" class="text-button">Remove image</button></div>
+        <p class="hint">The app does not save images to disk. Extract sends the image to the configured backend/provider. Paste a clipboard image anywhere on this page.</p>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">STRUCTURED EXTRACTION</p><h2>Review the economics</h2></div>
+          <span id="providerBadge" class="badge neutral">Mock provider</span>
+        </div>
+        <div class="extract-intro"><span class="sparkle">✳</span><p>Extracted fields include source evidence. Missing or unclear terms stay visible for review.</p></div>
+        <button id="extractButton" class="button button-primary button-wide"><span>✳</span> Extract trade</button>
+        <div id="extractStatus" class="status-line" aria-live="polite">Capture a source image, then extract.</div>
+        <div id="resultEmpty" class="empty-state"><div class="empty-icon">⌁</div><strong>Your extraction will appear here</strong><p>Select a conversation and capture it to begin.</p></div>
+        <div id="resultContent" hidden></div>
+        <div class="result-footer"><div><span class="secure-icon">▣</span><span>Encrypted, short-lived handoff</span></div><button id="openTicket" class="button button-dark" disabled>Open trade ticket <span>↗</span></button></div>
+        <div id="linkStatus" class="link-status" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>Local demonstration · no execution · no persistent trade storage</span><a href="/api/health" target="_blank" rel="noreferrer">Service status ↗</a></footer>
+  </main>
+
+  <div id="captureModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">BROWSER SCREEN CAPTURE</p><h2>Select a region</h2></div><button id="cancelScreen" class="icon-button" aria-label="Close">×</button></div>
+      <p class="hint">Drag over the shared screen to select the conversation. Browser capture permissions are controlled by your browser.</p>
+      <div id="screenStage" class="screen-stage"><video id="screenVideo" autoplay muted playsinline></video><div id="selectionLayer" class="selection-layer"></div></div>
+      <div class="modal-actions"><button id="cancelScreenBottom" class="button button-secondary">Cancel</button><button id="useRegion" class="button button-primary" disabled>Use selected region</button></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=ollama" defer></script>
+</body>
+</html>
